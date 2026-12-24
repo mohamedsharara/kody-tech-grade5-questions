@@ -197,7 +197,6 @@ h1{font-size:19.5px;margin:14px 0 4px;text-align:center;font-weight:800}
   </section>
 
   <div class="controls">
-    <button class="btn primary" type="button" id="reveal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="revealLabel">اعرض الإجابة</span></button>
     <div class="nav">
       <button class="btn" type="button" id="prev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>السابق</button>
       <button class="btn" type="button" id="gridbtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>شبكة الأسئلة</button>
@@ -307,7 +306,7 @@ function save(){ try{ localStorage.setItem('kody-tech-g5', JSON.stringify(S)); }
 
 const $ = id => document.getElementById(id);
 const el = { tabs:$('tabs'), qnum:$('qnum'), qtype:$('qtype'), qtext:$('qtext'), opts:$('opts'), ans:$('ans'), anstext:$('anstext'), answhy:$('answhy'),
-  pfill:$('pfill'), pcount:$('pcount'), ppct:$('ppct'), reveal:$('reveal'), prev:$('prev'), next:$('next'), restart:$('restart'),
+  pfill:$('pfill'), pcount:$('pcount'), ppct:$('ppct'), prev:$('prev'), next:$('next'), restart:$('restart'),
   card:$('card'), modal:$('modal'), grid:$('grid'), gridbtn:$('gridbtn'), gridclose:$('gridclose'), gridtitle:$('gridtitle'), toast:$('toast') };
 
 function items(){ return S.sec === 'mcq' ? DATA.mcq : DATA.tf; }
@@ -340,7 +339,7 @@ function render(){
       b.appendChild(k); b.appendChild(t);
       if(pick === i) b.classList.add('sel');
       if(rev){ if(i === q.a) b.classList.add('ok'); else if(pick === i) b.classList.add('bad'); }
-      b.addEventListener('click', () => { if(isRev(q.n)) return; S.picked[S.sec][q.n] = i; save(); render(); });
+      b.addEventListener('click', () => { if(isRev(q.n)) return; S.picked[S.sec][q.n] = i; S.revealed[S.sec][q.n] = 1; save(); render(); });
       el.opts.appendChild(b);
     });
   } else {
@@ -353,7 +352,7 @@ function render(){
       b.appendChild(k); b.appendChild(t);
       if(pick === val) b.classList.add('sel');
       if(rev){ if(q.a === val) b.classList.add('ok'); else if(pick === val) b.classList.add('bad'); }
-      b.addEventListener('click', () => { if(isRev(q.n)) return; S.picked[S.sec][q.n] = val; save(); render(); });
+      b.addEventListener('click', () => { if(isRev(q.n)) return; S.picked[S.sec][q.n] = val; S.revealed[S.sec][q.n] = 1; save(); render(); });
       el.opts.appendChild(b);
     });
   }
@@ -368,8 +367,6 @@ function render(){
     el.answhy.hidden = true;
   }
 
-  document.getElementById('revealLabel').textContent = rev ? 'السؤال التالي' : 'اعرض الإجابة';
-  el.reveal.classList.toggle('done', rev);
   el.prev.disabled = (S.idx[S.sec] === 0);
   el.next.disabled = (S.idx[S.sec] === a.length - 1);
 
@@ -388,15 +385,6 @@ function go(i){
   el.card.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-function revealAnswer(){
-  const q = cur();
-  if(!isRev(q.n)){ S.revealed[S.sec][q.n] = 1; save(); render(); }
-}
-
-el.reveal.addEventListener('click', () => {
-  const q = cur();
-  if(isRev(q.n)){ go(S.idx[S.sec] + 1); } else { revealAnswer(); }
-});
 el.prev.addEventListener('click', () => go(S.idx[S.sec] - 1));
 el.next.addEventListener('click', () => go(S.idx[S.sec] + 1));
 
@@ -509,4 +497,5 @@ render();
 </script>
 </body>
 </html>
+
 
