@@ -78,11 +78,11 @@ h1{font-size:19.5px;margin:14px 0 4px;text-align:center;font-weight:800}
 .close{border:0;background:#f1f5fa;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--muted);flex:0 0 auto}
 .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:12px;align-items:center;flex-wrap:wrap}
 .lg{width:12px;height:12px;border-radius:4px;display:inline-block;margin-left:4px}
-.lg.done{background:var(--green)}
+.lg.done{background:#c9ecdd;border:1.5px solid #6ec9a8}
 .lg.cur{background:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
 .cell{border:1.5px solid var(--line);background:#f7fafd;border-radius:10px;padding:10px 0;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--navy);cursor:pointer}
-.cell.done{background:var(--green-soft);border-color:#b9e3d2;color:#0b5c44}
+.cell.done{background:#c9ecdd;border-color:#6ec9a8;color:#064a39}
 .cell.cur{background:var(--blue);border-color:var(--blue);color:#fff}
 .foot{margin-top:8px;padding:22px 0 30px;background:#fff;border-top:1px solid var(--line)}
 .foot .brands{gap:8px}
@@ -413,7 +413,7 @@ function openGrid(){
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'cell';
     b.textContent = toAr(q.n);
-    if(isRev(q.n)) b.classList.add('done');
+    if(isRev(q.n) || Object.prototype.hasOwnProperty.call(S.picked[S.sec], q.n)) b.classList.add('done');
     if(i === S.idx[S.sec]) b.classList.add('cur');
     b.addEventListener('click', () => { closeGrid(); go(i); });
     el.grid.appendChild(b);
